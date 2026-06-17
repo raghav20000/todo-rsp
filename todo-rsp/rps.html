@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background-color:#f0f0f0;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:400px;
+            background:white;
+            padding:20px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .btn-group{
+            margin-bottom:20px;
+        }
+
+        button{
+            padding:10px 15px;
+            margin:5px;
+            border:none;
+            background-color:#4CAF50;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background-color:#45a049;
+        }
+
+        .choices{
+            margin-top:15px;
+            margin-bottom:15px;
+            color:#444;
+            min-height:40px;
+        }
+
+        #result{
+            color:#000;
+            font-size:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Rock Paper Scissors</h2>
+
+        <div class="btn-group">
+            <button onclick="play('rock')">Rock</button>
+            <button onclick="play('paper')">Paper</button>
+            <button onclick="play('scissors')">Scissors</button>
+        </div>
+
+        <div class="choices" id="choices">
+            Choose an option to start the game.
+        </div>
+
+        <h4 id="result"></h4>
+
+    </div>
+
+    <script>
+        function play(user){
+
+            const choices = ["rock","paper","scissors"];
+            const comp = choices[Math.floor(Math.random() * 3)];
+
+            document.getElementById("choices").innerHTML =
+                "You chose <strong>" + user +
+                "</strong><br>Computer chose <strong>" + comp + "</strong>";
+
+            if(user === comp){
+                document.getElementById("result").innerHTML = "Draw";
+            }
+            else if(
+                (user === "rock" && comp === "scissors") ||
+                (user === "paper" && comp === "rock") ||
+                (user === "scissors" && comp === "paper")
+            ){
+                document.getElementById("result").innerHTML = "You Win";
+            }
+            else{
+                document.getElementById("result").innerHTML = "You Lose";
+            }
+        }
+    </script>
+
+</body>
+</html>
